@@ -143,9 +143,77 @@ const SERVICES = [
   },
 ];
 
-export function CollectionsSection({ onExploreFurniture, onEnquire }) {
+const PROBLEM_STATEMENTS = [
+  {
+    num: '01 / Proportion',
+    title: 'Standard sizes rarely fit real rooms.',
+    desc: 'Mass-produced furniture leaves awkward dead corners, crowds walkways, or overwhelms natural light and architectural lines.',
+  },
+  {
+    num: '02 / Longevity',
+    title: 'Synthetic veneers age poorly.',
+    desc: 'Fast-furniture laminates chip and warp within a few seasons, lacking the tactile warmth of solid walnut, oak, and honed stone.',
+  },
+  {
+    num: '03 / Cohesion',
+    title: 'Fragmented sourcing creates visual noise.',
+    desc: 'Mixing pieces from unrelated vendors makes matching timber tones, stone veining, and lighting warmth pure guesswork.',
+  },
+  {
+    num: '04 / Clarity',
+    title: 'No reliable preview before you commit.',
+    desc: 'Buying from isolated catalog shots makes it difficult to judge scale, circulation, and mood until the piece arrives.',
+  },
+];
+
+export function ProblemStatementsSection({ onExploreCollections, onEnquire }) {
   return (
     <section id="s2" className="sec sec-flow">
+      <div className="ed-wrap">
+        <div className="ed-header ed-header-row">
+          <div>
+            <span className="ed-eyebrow">Problem Statements</span>
+            <h2 className="ed-title">Why off-the-shelf furniture falls short.</h2>
+          </div>
+          <button
+            type="button"
+            className="srv-cta"
+            onClick={onExploreCollections}
+          >
+            <span>See Our Approach</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div className="prob-grid">
+          {PROBLEM_STATEMENTS.map((item) => (
+            <article key={item.num} className="prob-card">
+              <span className="prob-num">{item.num}</span>
+              <h3 className="prob-title">{item.title}</h3>
+              <p className="prob-desc">{item.desc}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="prob-foot">
+          <span>Designed around your floor plan—every piece proportioned, finished, and previewed in context.</span>
+          <button
+            type="button"
+            className="ed-link"
+            onClick={() => onEnquire('Custom Furniture')}
+          >
+            <span>Discuss Your Space</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CollectionsSection({ onExploreFurniture, onEnquire }) {
+  return (
+    <section id="s3" className="sec sec-flow">
       <div className="ed-wrap">
         <div className="ed-header">
           <span className="ed-eyebrow">Featured Collections</span>
@@ -192,7 +260,7 @@ export function FurnitureSection({ onEnquire }) {
   };
 
   return (
-    <section id="s3" className="sec sec-flow">
+    <section id="s4" className="sec sec-flow">
       <div className="ed-wrap">
         <div className="ed-header ed-header-row">
           <div>
@@ -260,7 +328,7 @@ export function ProjectsSection({ onEnquire }) {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="s4" className="sec sec-flow">
+    <section id="s5" className="sec sec-flow">
       <div className="ed-wrap">
         <div className="ed-header">
           <span className="ed-eyebrow">Interior Design Showcase</span>
@@ -327,7 +395,7 @@ export function ProjectsSection({ onEnquire }) {
 
 export function ServicesSection({ onEnquire }) {
   return (
-    <section id="s5" className="sec sec-flow">
+    <section id="s6" className="sec sec-flow">
       <div className="ed-wrap">
         <div className="ed-header ed-header-row">
           <div>
@@ -386,7 +454,7 @@ export function FooterSection({ onNavigate, onEnquire }) {
   };
 
   return (
-    <section id="s8" className="sec sec-flow">
+    <section id="s9" className="sec sec-flow">
       <div className="ed-wrap foot-wrap">
         <div className="foot-top">
           <div className="foot-brand">
@@ -420,16 +488,17 @@ export function FooterSection({ onNavigate, onEnquire }) {
           <div className="foot-col">
             <h4>Navigation</h4>
             <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(0); }}>Home</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(2); }}>Collections</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(3); }}>Furniture</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(4); }}>Interior Projects</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(5); }}>Services</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(2); }}>Problems</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(3); }}>Collections</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(4); }}>Furniture</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(5); }}>Interior Projects</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(6); }}>Services</a>
           </div>
           <div className="foot-col">
             <h4>Categories</h4>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(3); }}>Tables &amp; Desks</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(3); }}>Consoles &amp; Cabinets</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(6); }}>Lighting</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(4); }}>Tables &amp; Desks</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(4); }}>Consoles &amp; Cabinets</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(7); }}>Lighting</a>
             <a href="#" onClick={(e) => { e.preventDefault(); onEnquire('Custom Furniture'); }}>Custom Furniture</a>
           </div>
           <div className="foot-col">

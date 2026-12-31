@@ -3,8 +3,9 @@ import { IMG_URLS, CROPS, LAMP_MAP, FRAMES } from './constants.js';
 import { Chrome, NavOverlay } from './components/Chrome.jsx';
 import { LineArtLamp, PreorderButton } from './components/LineArtLamp.jsx';
 import { EnquiryModal } from './components/EnquiryModal.jsx';
+import { FeaturedCollections } from './components/FeaturedCollections/FeaturedCollections.jsx';
 import {
-  CollectionsSection,
+  ProblemStatementsSection,
   FurnitureSection,
   ProjectsSection,
   ServicesSection,
@@ -251,6 +252,12 @@ export default function App() {
 
       placeText('hero-meta', frame.heroMeta);
       placeText('copy1', frame.copy1);
+      {
+        const sp = document.getElementById('copy1');
+        if (sp) {
+          sp.style.height = isPort ? 'auto' : `${(810 - 120 - 44) * Y}px`;
+        }
+      }
       const p2 = document.querySelector('#copy1 p + p');
       if (p2) p2.style.marginTop = `${30 * S}px`;
       placeText('copy2', frame.copy2);
@@ -331,7 +338,7 @@ export default function App() {
     }
 
     // Section stepping & effects
-    const SEC_WORDS = { 0: 'w0', 1: 'w1', 7: 'w3' };
+    const SEC_WORDS = { 0: 'w0', 1: 'w1', 8: 'w3' };
     const MAX_SEC = sections.length - 1;
     let tweenRaf = null;
     let lastStep = -Infinity;
@@ -353,7 +360,7 @@ export default function App() {
         );
       }
 
-      if (to === 6 && !reducedMotion) {
+      if (to === 7 && !reducedMotion) {
         const bullets = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'];
         bullets.forEach((id, i) => {
           const el = document.getElementById(id);
@@ -373,7 +380,7 @@ export default function App() {
         });
       }
 
-      if (to === 7) {
+      if (to === 8) {
         const tick = document.getElementById('tick');
         if (reducedMotion) {
           tick.textContent = '249';
@@ -723,7 +730,7 @@ export default function App() {
               <button
                 type="button"
                 className="hero-pill is-primary"
-                onClick={() => handleSelectSection(2)}
+                onClick={() => handleSelectSection(3)}
               >
                 <span>Explore Collection</span>
                 <span aria-hidden="true">→</span>
@@ -752,7 +759,7 @@ export default function App() {
             onClick={() => handleSelectSection(1)}
             aria-label="Scroll to Concept section"
           >
-            <span className="hero-scroll-meta">01 / 09 — INTERIOR &amp; FURNITURE</span>
+            <span className="hero-scroll-meta">01 / 10 — INTERIOR &amp; FURNITURE</span>
             <span className="hero-scroll-row">
               <span>Scroll to explore</span>
               <span className="hero-scroll-arrow" aria-hidden="true">↓</span>
@@ -766,35 +773,54 @@ export default function App() {
           <div id="B2" className="lamp" />
           <div id="C" className="lamp" />
           <div id="copy1" className="copy sp-wrap">
-            <span className="sp-eyebrow">Social Proof &amp; Recognition</span>
-            <h2 className="sp-heading">Trusted by homeowners, architects, and design studios.</h2>
-            <div className="sp-cols">
-              <div className="sp-quote-col">
+            <div className="sp-head">
+              <span className="sp-eyebrow">Client &amp; Architect Recognition</span>
+              <h2 className="sp-heading">Crafted for spaces that endure.</h2>
+            </div>
+
+            <div className="sp-bento">
+              <div className="sp-quote-card">
+                <span className="sp-qmark" aria-hidden="true">&ldquo;</span>
                 <p className="sp-quote">
-                  &ldquo;Every custom piece arrived proportioned to the millimetre—quiet, warm, and built to anchor the entire room.&rdquo;
+                  Every custom piece arrived proportioned to the millimetre—quiet, tactile, and built to anchor the entire room.
                 </p>
-                <span className="sp-author">Aarav Mehta · Principal Architect</span>
+                <div className="sp-quote-meta">
+                  <span className="sp-author">Aarav Mehta · Principal Architect</span>
+                  <span className="sp-proj-tag">The Walnut Pavilion</span>
+                </div>
               </div>
-              <div className="sp-stats-col">
-                <div className="sp-stat">
-                  <strong>4.9 / 5</strong>
+
+              <div className="sp-metrics-row">
+                <div className="sp-metric-cell">
+                  <strong>4.9<small>/5</small></strong>
                   <span>Client Rating</span>
                 </div>
-                <div className="sp-stat">
+                <div className="sp-metric-cell">
                   <strong>120+</strong>
                   <span>Spaces Furnished</span>
                 </div>
-                <div className="sp-stat">
+                <div className="sp-metric-cell">
                   <strong>98%</strong>
                   <span>On-Time Delivery</span>
                 </div>
               </div>
+
+              <div className="sp-press-row">
+                <span className="sp-press-lbl">Collaborations &amp; Press</span>
+                <div className="sp-press-logos">
+                  <span>AD India</span>
+                  <span>Elle Decor</span>
+                  <span>Studio Mehta</span>
+                  <span>Atelier K</span>
+                </div>
+              </div>
             </div>
+
             <div className="sp-actions">
               <button
                 type="button"
                 className="sp-btn is-primary"
-                onClick={() => handleSelectSection(4)}
+                onClick={() => handleSelectSection(5)}
               >
                 <span>View Client Projects</span>
                 <span aria-hidden="true">→</span>
@@ -811,23 +837,36 @@ export default function App() {
           <div id="w1" className="giant" data-word="concept" />
         </section>
 
-        {/* Section 3: Featured Collections */}
-        <CollectionsSection
-          onExploreFurniture={() => handleSelectSection(3)}
+        {/* Section 3: Problem Statements */}
+        <ProblemStatementsSection
+          onExploreCollections={() => handleSelectSection(3)}
           onEnquire={() => setEnquiryOpen(true)}
         />
 
-        {/* Section 4: Featured Furniture */}
+        {/* Section 4: Featured Collections */}
+        <FeaturedCollections
+          isActive={activeIdx === 3}
+          onSelectCollection={(col) => {
+            if (col.id === 'accent-furniture') {
+              setEnquiryOpen(true);
+            } else {
+              handleSelectSection(4);
+            }
+          }}
+          onViewAll={() => handleSelectSection(4)}
+        />
+
+        {/* Section 5: Featured Furniture */}
         <FurnitureSection onEnquire={() => setEnquiryOpen(true)} />
 
-        {/* Section 5: Interior Projects */}
+        {/* Section 6: Interior Projects */}
         <ProjectsSection onEnquire={() => setEnquiryOpen(true)} />
 
-        {/* Section 6: Services */}
+        {/* Section 7: Services */}
         <ServicesSection onEnquire={() => setEnquiryOpen(true)} />
 
-        {/* Section 7: Craft & Exploded View */}
-        <section id="s6" className="sec">
+        {/* Section 8: Craft & Exploded View */}
+        <section id="s7" className="sec">
           <div id="copy2" className="copy">
             Havora Studio is built for lasting, everyday use, with an efficient LED light engine, a high-transmission opal diffuser, and a simple, serviceable design that comes apart with ease.
           </div>
@@ -842,8 +881,8 @@ export default function App() {
           <div id="X" className="lamp" />
         </section>
 
-        {/* Section 8: Preorder */}
-        <section id="s7" className="sec">
+        {/* Section 9: Preorder */}
+        <section id="s8" className="sec">
           <div id="head" className="preorder-head">
             Preorder now for $<span id="tick">249</span>
           </div>

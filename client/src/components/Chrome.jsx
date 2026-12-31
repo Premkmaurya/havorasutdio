@@ -37,14 +37,15 @@ export function Chrome({ introHide = false, onOpenMenu, onNavigate }) {
 
 const MENU_ITEMS = [
   { num: 1, label: 'HAVORA', idx: 0 },
-  { num: 2, label: 'CONCEPT', idx: 1 },
-  { num: 3, label: 'COLLECTIONS', idx: 2 },
-  { num: 4, label: 'FURNITURE', idx: 3 },
-  { num: 5, label: 'PROJECTS', idx: 4 },
-  { num: 6, label: 'SERVICES', idx: 5 },
-  { num: 7, label: 'CRAFT & SPECS', idx: 6 },
-  { num: 8, label: 'PREORDER', idx: 7 },
-  { num: 9, label: 'CONTACT', idx: 8 },
+  { num: 2, label: 'SOCIAL PROOF', idx: 1 },
+  { num: 3, label: 'PROBLEMS', idx: 2 },
+  { num: 4, label: 'COLLECTIONS', idx: 3 },
+  { num: 5, label: 'FURNITURE', idx: 4 },
+  { num: 6, label: 'PROJECTS', idx: 5 },
+  { num: 7, label: 'SERVICES', idx: 6 },
+  { num: 8, label: 'CRAFT & SPECS', idx: 7 },
+  { num: 9, label: 'PREORDER', idx: 8 },
+  { num: 10, label: 'CONTACT', idx: 9 },
 ];
 
 export function NavOverlay({ open, activeIdx, onClose, onSelect }) {
