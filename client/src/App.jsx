@@ -4,12 +4,12 @@ import { Chrome, NavOverlay } from './components/Chrome.jsx';
 import { LineArtLamp, PreorderButton } from './components/LineArtLamp.jsx';
 import { EnquiryModal } from './components/EnquiryModal.jsx';
 import { FeaturedCollections } from './components/FeaturedCollections/FeaturedCollections.jsx';
+import { FeaturedFurniture } from './components/FeaturedFurniture/FeaturedFurniture.jsx';
+import { Footer } from './components/Footer/Footer.jsx';
 import {
   ProblemStatementsSection,
-  FurnitureSection,
   ProjectsSection,
   ServicesSection,
-  FooterSection,
 } from './components/Sections.jsx';
 
 export default function App() {
@@ -18,8 +18,10 @@ export default function App() {
   const goToRef = useRef(null);
   const menuOpenRef = useRef(false);
   const enquiryOpenRef = useRef(false);
+  const quickViewOpenRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryContext, setEnquiryContext] = useState(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
@@ -474,6 +476,13 @@ export default function App() {
     let armed = true;
 
     const onWheel = (e) => {
+      if (quickViewOpenRef.current) return;
+      const ffScroll = e.target.closest?.('.ff-section, .hvf-section');
+      if (ffScroll && ffScroll.scrollHeight > ffScroll.clientHeight + 2) {
+        const atTop = ffScroll.scrollTop <= 1;
+        const atBottom = ffScroll.scrollTop + ffScroll.clientHeight >= ffScroll.scrollHeight - 2;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+      }
       e.preventDefault();
       if (menuOpenRef.current || enquiryOpenRef.current) return;
       let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -509,6 +518,7 @@ export default function App() {
 
     // Keyboard input
     const onKeyDown = (e) => {
+      if (quickViewOpenRef.current) return;
       if (e.key === 'Escape') {
         if (enquiryOpenRef.current) {
           setEnquiryOpen(false);
@@ -541,6 +551,14 @@ export default function App() {
       }
     };
     const onTouchMove = (e) => {
+      if (quickViewOpenRef.current) return;
+      const ffScroll = e.target.closest?.('.ff-section, .hvf-section');
+      if (ffScroll && ffScroll.scrollHeight > ffScroll.clientHeight + 2 && touchY !== null && e.touches.length) {
+        const dy = touchY - e.touches[0].clientY;
+        const atTop = ffScroll.scrollTop <= 1;
+        const atBottom = ffScroll.scrollTop + ffScroll.clientHeight >= ffScroll.scrollHeight - 2;
+        if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return;
+      }
       e.preventDefault();
       if (menuOpenRef.current || enquiryOpenRef.current) return;
       if (touchY === null || touchConsumed || !e.touches.length) return;
@@ -712,7 +730,7 @@ export default function App() {
   };
 
   return (
-    <div id="stage" ref={stageRef}>
+    <div id="stage" ref={stageRef} className={activeIdx === 9 ? 'is-dark-chrome' : ''}>
       <div id="track" ref={trackRef}>
         {/* Section 1: Hero */}
         <section id="s0" className="sec">
@@ -857,7 +875,17 @@ export default function App() {
         />
 
         {/* Section 5: Featured Furniture */}
-        <FurnitureSection onEnquire={() => setEnquiryOpen(true)} />
+        <FeaturedFurniture
+          isActive={activeIdx === 4}
+          onExploreAll={() => handleSelectSection(5)}
+          onQuickViewOpenChange={(isOpen) => {
+            quickViewOpenRef.current = isOpen;
+          }}
+          onRequestQuote={(ctx) => {
+            setEnquiryContext(ctx || null);
+            setEnquiryOpen(true);
+          }}
+        />
 
         {/* Section 6: Interior Projects */}
         <ProjectsSection onEnquire={() => setEnquiryOpen(true)} />
@@ -893,9 +921,12 @@ export default function App() {
         </section>
 
         {/* Section 9: Footer & Contact */}
-        <FooterSection
+        <Footer
           onNavigate={handleSelectSection}
-          onEnquire={() => setEnquiryOpen(true)}
+          onEnquire={(interest) => {
+            setEnquiryContext(interest ? { interest } : null);
+            setEnquiryOpen(true);
+          }}
         />
       </div>
 
@@ -908,7 +939,14 @@ export default function App() {
         onSelect={handleSelectSection}
       />
 
-      <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+      <EnquiryModal
+        open={enquiryOpen}
+        initialContext={enquiryContext}
+        onClose={() => {
+          setEnquiryOpen(false);
+          setEnquiryContext(null);
+        }}
+      />
     </div>
   );
 }

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-export function EnquiryModal({ open, onClose }) {
+export function EnquiryModal({ open, initialContext = null, onClose }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -9,6 +9,18 @@ export function EnquiryModal({ open, onClose }) {
   });
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (open && initialContext) {
+      setForm((prev) => ({
+        ...prev,
+        interest: initialContext.interest || prev.interest,
+        message: initialContext.note || prev.message,
+      }));
+      setSubmitted(false);
+      setError('');
+    }
+  }, [open, initialContext]);
 
   const handleSubmit = (e) => {
     e.preventDefault();

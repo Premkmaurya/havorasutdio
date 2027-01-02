@@ -1,0 +1,529 @@
+/* ============================================================================
+   HAVORASTUDIO — BLACK EDITORIAL FOOTER
+   Pure #000000 luxury dark canvas with bold condensed uppercase headings,
+   four-column layout, signature vertical social colour strips, centered
+   newsletter subscribe bar, and right-edge quick enquiry utilities.
+   ============================================================================ */
+
+#s9.hvf-section {
+  position: relative;
+  background: #000000;
+  color: #ffffff;
+  padding: 74px 64px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.hvf-inner {
+  width: 100%;
+  max-width: 1260px;
+  margin: auto auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6vh, 66px);
+  padding-bottom: clamp(28px, 4.5vh, 46px);
+}
+
+/* 4-Column Top Grid */
+.hvf-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 0.92fr 1.18fr;
+  gap: clamp(28px, 3.6vw, 56px);
+  align-items: start;
+}
+
+/* Column 1: Wordmark + Bio */
+.hvf-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hvf-wordmark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  transform: scaleX(0.84);
+  transform-origin: left center;
+}
+
+.hvf-wordmark sup {
+  font-size: 0.34em;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hvf-wordmark:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.hvf-bio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 30ch;
+}
+
+.hvf-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hvf-contact p {
+  margin: 0;
+}
+
+.hvf-email-line a {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hvf-email-line a:hover {
+  color: #b98b88;
+}
+
+/* Columns 2 & 3: Condensed Uppercase Lists */
+.hvf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hvf-col-title {
+  margin: 0;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+  transform: scaleX(0.92);
+  transform-origin: left center;
+}
+
+.hvf-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hvf-links a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.38;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hvf-links a:hover {
+  color: #b98b88;
+  transform: translateX(3px);
+}
+
+.hvf-links a:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Column 4: Signature Tall Vertical Coloured Social Strips */
+.hvf-social-strips {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: clamp(220px, 31vh, 290px);
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+}
+
+.hvf-social-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1), filter 0.22s ease;
+}
+
+.hvf-social-strip:hover {
+  transform: translateY(-6px);
+  filter: brightness(1.1);
+}
+
+.hvf-social-strip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.hvf-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.hvf-social-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.hvf-behance-glyph {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* Centered Newsletter Block */
+.hvf-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.hvf-news-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: clamp(15px, 1.35vw, 19px);
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.hvf-news-form {
+  display: flex;
+  width: min(520px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  background: #000000;
+}
+
+.hvf-news-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0 18px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13.5px;
+  color: #ffffff;
+  outline: none;
+}
+
+.hvf-news-form input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hvf-news-form button {
+  flex: 0 0 156px;
+  height: 44px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.62);
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.hvf-news-form button:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.hvf-news-form button:focus-visible,
+.hvf-news-form input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.hvf-news-status {
+  margin: -6px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b98b88;
+}
+
+.hvf-news-status.is-error {
+  color: #e28d8d;
+}
+
+.hvf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Bottom Divider & Copyright Bar */
+.hvf-bottom {
+  position: relative;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 20px 48px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hvf-copy {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.015em;
+}
+
+/* Right-edge floating WhatsApp + Vertical ENQUIRY Tab */
+.hvf-float-rail {
+  position: absolute;
+  right: 0;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 6;
+}
+
+.hvf-whatsapp-btn {
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  background: transparent;
+  border: 0;
+  color: #25d366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.hvf-whatsapp-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.hvf-whatsapp-btn:hover {
+  transform: scale(1.1);
+}
+
+.hvf-enquiry-tab {
+  width: 36px;
+  padding: 14px 0;
+  background: #050505;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 0;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hvf-enquiry-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hvf-enquiry-tab span {
+  writing-mode: vertical-rl;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.hvf-enquiry-tab:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Circular back-to-top button anchored cleanly inside bottom row */
+.hvf-scroll-top {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hvf-scroll-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hvf-scroll-top:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Chrome inversion when active on dark footer */
+#stage.is-dark-chrome > .logo svg path {
+  fill: #ffffff;
+}
+
+#stage.is-dark-chrome > .menu-btn svg line {
+  stroke: #ffffff;
+}
+
+#stage > .logo svg path,
+#stage > .menu-btn svg line {
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet (640px – 1023px, including portrait iPad)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #s9.hvf-section,
+  html.port #s9.hvf-section {
+    padding: 88px 40px 0;
+    justify-content: space-between;
+  }
+  .hvf-inner,
+  html.port .hvf-inner {
+    margin: 0 auto;
+    gap: 40px;
+    padding-bottom: 32px;
+  }
+  .hvf-grid,
+  html.port .hvf-grid {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 32px 40px;
+  }
+  .hvf-social-strips,
+  html.port .hvf-social-strips {
+    grid-column: 1 / -1;
+    max-width: none;
+    justify-self: stretch;
+    height: 112px;
+  }
+  .hvf-news-form,
+  html.port .hvf-news-form {
+    flex-direction: row;
+  }
+  .hvf-news-form button,
+  html.port .hvf-news-form button {
+    flex: 0 0 156px;
+    width: auto;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.62);
+  }
+  .hvf-float-rail {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile (<= 639px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  #s9.hvf-section {
+    padding: 78px 22px 24px;
+    justify-content: flex-start;
+  }
+  .hvf-inner {
+    margin: 0 auto;
+    gap: 32px;
+    padding-bottom: 24px;
+  }
+  .hvf-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hvf-bio {
+    max-width: 100%;
+  }
+  .hvf-social-strips {
+    max-width: none;
+    height: 88px;
+  }
+  .hvf-social-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .hvf-news-form {
+    flex-direction: column;
+  }
+  .hvf-news-form button {
+    flex: none;
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.62);
+  }
+  .hvf-bottom {
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 0 8px;
+  }
+  .hvf-scroll-top {
+    position: static;
+    transform: none;
+  }
+  .hvf-float-rail {
+    display: none;
+  }
+}
